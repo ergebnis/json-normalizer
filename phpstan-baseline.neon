@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method Ergebnis\\Json\\Normalizer\\CallableNormalizer\:\:normalize\(\) should return Ergebnis\\Json\\Json but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/CallableNormalizer.php
-
-		-
 			message: '#^Parameter \#2 \$sets of class Ergebnis\\Json\\Normalizer\\Configuration constructor expects list\<Ergebnis\\Json\\Normalizer\\Set\>, array\<int\<0, max\>\|string, Ergebnis\\Json\\Normalizer\\Set\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -49,18 +43,6 @@ parameters:
 			path: src/Exception/RulesDidNotSettle.php
 
 		-
-			message: '#^PHPDoc tag @var with type string is not subtype of native type non\-empty\-string\|false\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/Format/DefaultFormatter.php
-
-		-
-			message: '#^PHPDoc tag @var with type string is not subtype of native type non\-empty\-string\|false\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/JsonEncodeNormalizer.php
-
-		-
 			message: '#^Parameter \#3 \$changes of class Ergebnis\\Json\\Normalizer\\Result constructor expects list\<Ergebnis\\Json\\Normalizer\\Change\>, array\<int\<0, max\>\|string, Ergebnis\\Json\\Normalizer\\Change\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -79,49 +61,7 @@ parameters:
 			path: test/Double/Set/ListedSet.php
 
 		-
-			message: '#^@dataProvider \\Ergebnis\\DataProvider\\BoolProvider\:\:arbitrary\(\) related method not found\.$#'
-			identifier: phpunit.dataProviderMethod
-			count: 1
-			path: test/Unit/Format/DefaultFormatterTest.php
-
-		-
-			message: '#^Binary operation "\." between "\{\\n    \\"status\\"\: …" and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: test/Unit/Format/DefaultFormatterTest.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Ergebnis\\\\Json\\\\Json'' and Ergebnis\\Json\\Json will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: test/Unit/Format/DefaultFormatterTest.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Ergebnis\\Json\\Normalizer\\Format\\NewLine\:\:fromString\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: test/Unit/Format/DefaultFormatterTest.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertSame\(\) with array\{space\: '' '', tab\: "\\t"\} and array\{space\: '' '', tab\: "\\t"\} will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: test/Unit/Format/IndentTest.php
-
-		-
-			message: '#^Parameter \#2 \$style of static method Ergebnis\\Json\\Normalizer\\Format\\Indent\:\:fromSizeAndStyle\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: test/Unit/Format/IndentTest.php
-
-		-
-			message: '#^Parameter \#1 \$expected of static method Ergebnis\\Json\\Normalizer\\Test\\Unit\\JsonEncodeNormalizerTest\:\:assertJsonStringIdenticalToJsonString\(\) expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: test/Unit/JsonEncodeNormalizerTest.php
-
-		-
-			message: '#^Method Ergebnis\\Json\\Normalizer\\Test\\Unit\\RunnerTest\:\:describe\(\) should return list\<array\{string, string\}\> but returns array\<int\<0, max\>\|string, array\{string, string\}\>\.$#'
+			message: '#^Method Ergebnis\\Json\\Normalizer\\Test\\Unit\\NormalizerTest\:\:describe\(\) should return list\<array\{string, string\}\> but returns array\<int\<0, max\>\|string, array\{string, string\}\>\.$#'
 			identifier: return.type
 			count: 1
-			path: test/Unit/RunnerTest.php
+			path: test/Unit/NormalizerTest.php
