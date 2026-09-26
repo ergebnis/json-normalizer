@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1007734197e2de2839384514009b3215",
+    "content-hash": "64e744a4e39da7f71aa191d3c92376ba",
     "packages": [
         {
             "name": "ergebnis/json",

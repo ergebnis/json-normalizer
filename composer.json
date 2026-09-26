@@ -78,7 +78,7 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-main": "4.14-dev"
+      "dev-main": "5.0-dev"
     },
     "composer-normalize": {
       "indent-size": 2,
