@@ -265,12 +265,6 @@ parameters:
 			path: test/Unit/Format/IndentTest.php
 
 		-
-			message: '#^Yield can be used only with these return types\: Generator, Iterator, Traversable, iterable\.$#'
-			identifier: generator.returnType
-			count: 1
-			path: test/Unit/Format/JsonEncodeOptionsTest.php
-
-		-
 			message: '#^Parameter \#1 \$expected of static method Ergebnis\\Json\\Normalizer\\Test\\Unit\\JsonEncodeNormalizerTest\:\:assertJsonStringIdenticalToJsonString\(\) expects string, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
