@@ -15,11 +15,11 @@ namespace Ergebnis\Json\Normalizer\Vendor\Composer;
 
 use Composer\Semver;
 use Ergebnis\Json\Json;
-use Ergebnis\Json\Normalizer\Normalizer;
-use Ergebnis\Json\Normalizer\WithFinalNewLineNormalizer;
-use Ergebnis\Json\Normalizer\SchemaNormalizer;
 use Ergebnis\Json\Normalizer\ChainNormalizer;
 use Ergebnis\Json\Normalizer\Exception;
+use Ergebnis\Json\Normalizer\Normalizer;
+use Ergebnis\Json\Normalizer\SchemaNormalizer;
+use Ergebnis\Json\Normalizer\WithFinalNewLineNormalizer;
 use Ergebnis\Json\Pointer;
 use Ergebnis\Json\SchemaValidator;
 use JsonSchema\SchemaStorage;

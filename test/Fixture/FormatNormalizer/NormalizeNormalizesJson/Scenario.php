@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Ergebnis\Json\Normalizer\Test\Fixture\FormatNormalizer\NormalizeNormalizesJson;
 
 use Ergebnis\Json\Json;
-use Ergebnis\Json\Normalizer;
 use Ergebnis\Json\Normalizer\Format;
 
 final class Scenario
