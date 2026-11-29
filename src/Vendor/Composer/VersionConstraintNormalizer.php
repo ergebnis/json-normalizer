@@ -64,7 +64,7 @@ final class VersionConstraintNormalizer implements Normalizer
 
                 try {
                     $this->versionParser->parseConstraints($versionConstraint);
-                } catch (\UnexpectedValueException $exception) {
+                } catch (\UnexpectedValueException $unexpectedValueException) {
                     return $versionConstraint;
                 }
 

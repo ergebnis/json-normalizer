@@ -11,14 +11,14 @@ declare(strict_types=1);
  * @see https://github.com/ergebnis/json-normalizer
  */
 
-use Ergebnis\Json\Normalizer;
+use Ergebnis\Json\Normalizer\Format;
 
-return Normalizer\Format\Format::create(
-    Normalizer\Format\JsonEncodeOptions::fromInt(\JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE),
-    Normalizer\Format\Indent::fromSizeAndStyle(
+return Format\Format::create(
+    Format\JsonEncodeOptions::fromInt(\JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE),
+    Format\Indent::fromSizeAndStyle(
         1,
         'tab',
     ),
-    Normalizer\Format\NewLine::fromString(\PHP_EOL),
+    Format\NewLine::fromString(\PHP_EOL),
     false,
 );

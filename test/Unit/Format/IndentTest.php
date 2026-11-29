@@ -37,7 +37,7 @@ final class IndentTest extends Framework\TestCase
             'tab' => "\t",
         ];
 
-        self::assertSame($characters, Format\Indent::CHARACTERS);
+        self::assertSame(Format\Indent::CHARACTERS, $characters);
     }
 
     /**
@@ -62,9 +62,9 @@ final class IndentTest extends Framework\TestCase
     public static function provideInvalidSize(): iterable
     {
         $sizes = [
-            'int-zero' => 0,
-            'int-minus-one' => -1,
             'int-less-than-minus-one' => -1 * self::faker()->numberBetween(2),
+            'int-minus-one' => -1,
+            'int-zero' => 0,
         ];
 
         foreach ($sizes as $key => $size) {
@@ -111,7 +111,7 @@ final class IndentTest extends Framework\TestCase
      */
     public static function provideSizeStyleAndIndentString(): iterable
     {
-        foreach (self::sizes() as $key => $size) {
+        foreach (self::sizes() as $size) {
             foreach (Format\Indent::CHARACTERS as $style => $character) {
                 $string = \str_repeat(
                     $character,
@@ -143,9 +143,9 @@ final class IndentTest extends Framework\TestCase
     public static function provideInvalidIndentString(): iterable
     {
         $strings = [
-            'string-not-whitespace' => self::faker()->sentence(),
             'string-contains-line-feed' => " \n ",
             'string-mixed-space-and-tab' => " \t",
+            'string-not-whitespace' => self::faker()->sentence(),
         ];
 
         foreach ($strings as $key => $string) {
@@ -170,8 +170,8 @@ final class IndentTest extends Framework\TestCase
      */
     public static function provideValidIndentString(): iterable
     {
-        foreach (self::sizes() as $key => $size) {
-            foreach (Format\Indent::CHARACTERS as $style => $character) {
+        foreach (self::sizes() as $size) {
+            foreach (Format\Indent::CHARACTERS as $character) {
                 $string = \str_repeat(
                     $character,
                     $size,
@@ -307,8 +307,8 @@ final class IndentTest extends Framework\TestCase
     private static function sizes(): array
     {
         return [
-            'int-one' => 1,
             'int-greater-than-one' => self::faker()->numberBetween(2, 5),
+            'int-one' => 1,
         ];
     }
 }
