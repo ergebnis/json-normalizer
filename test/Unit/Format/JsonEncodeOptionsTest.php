@@ -53,8 +53,8 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
     public static function provideInvalidValue(): iterable
     {
         $values = [
-            'int-minus-one' => -1,
             'int-less-than-minus-one' => -1 * self::faker()->numberBetween(2),
+            'int-minus-one' => -1,
         ];
 
         foreach ($values as $key => $value) {
@@ -80,8 +80,8 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
     public static function provideValidValue(): iterable
     {
         $values = [
-            'int-zero' => 0,
             'int-greater-than-zero' => self::faker()->numberBetween(1),
+            'int-zero' => 0,
         ];
 
         foreach ($values as $key => $string) {
@@ -111,20 +111,20 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
     public static function provideJsonEncodeOptionsAndEncoded(): iterable
     {
         $values = [
-            'zero' => [
-                0,
-                <<<'JSON'
-                    {
-                      "name": "Andreas M\u00f6ller",
-                      "url": "https:\/\/github.com\/localheinz\/json-normalizer"
-                    }
-                    JSON,
-            ],
             'json-unescaped-slashes' => [
                 \JSON_UNESCAPED_SLASHES,
                 <<<'JSON'
                     {
                       "name": "Andreas M\u00F6ller",
+                      "url": "https://github.com/ergebnis/json-normalizer"
+                    }
+                    JSON,
+            ],
+            'json-unescaped-slashes-and-json-unescaped-unicode' => [
+                \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE,
+                <<<'JSON'
+                    {
+                      "name": "Andreas Möller",
                       "url": "https://github.com/ergebnis/json-normalizer"
                     }
                     JSON,
@@ -138,12 +138,12 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
                     }
                     JSON,
             ],
-            'json-unescaped-slashes-and-json-unescaped-unicode' => [
-                \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE,
+            'zero' => [
+                0,
                 <<<'JSON'
                     {
-                      "name": "Andreas Möller",
-                      "url": "https://github.com/ergebnis/json-normalizer"
+                      "name": "Andreas M\u00f6ller",
+                      "url": "https:\/\/github.com\/localheinz\/json-normalizer"
                     }
                     JSON,
             ],

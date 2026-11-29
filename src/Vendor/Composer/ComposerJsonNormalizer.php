@@ -15,29 +15,33 @@ namespace Ergebnis\Json\Normalizer\Vendor\Composer;
 
 use Composer\Semver;
 use Ergebnis\Json\Json;
-use Ergebnis\Json\Normalizer;
+use Ergebnis\Json\Normalizer\ChainNormalizer;
+use Ergebnis\Json\Normalizer\Exception;
+use Ergebnis\Json\Normalizer\Normalizer;
+use Ergebnis\Json\Normalizer\SchemaNormalizer;
+use Ergebnis\Json\Normalizer\WithFinalNewLineNormalizer;
 use Ergebnis\Json\Pointer;
 use Ergebnis\Json\SchemaValidator;
 use JsonSchema\SchemaStorage;
 
-final class ComposerJsonNormalizer implements Normalizer\Normalizer
+final class ComposerJsonNormalizer implements Normalizer
 {
-    private Normalizer\Normalizer $normalizer;
+    private Normalizer $normalizer;
 
     /**
-     * @throws Normalizer\Exception\DependencyMissing
+     * @throws Exception\DependencyMissing
      */
     public function __construct(string $schemaUri)
     {
         if (!\class_exists(Semver\VersionParser::class)) {
-            throw Normalizer\Exception\DependencyMissing::for(
+            throw Exception\DependencyMissing::for(
                 self::class,
                 'composer/semver',
             );
         }
 
-        $this->normalizer = new Normalizer\ChainNormalizer(
-            new Normalizer\SchemaNormalizer(
+        $this->normalizer = new ChainNormalizer(
+            new SchemaNormalizer(
                 $schemaUri,
                 new SchemaStorage(),
                 new SchemaValidator\SchemaValidator(),
@@ -105,7 +109,7 @@ final class ComposerJsonNormalizer implements Normalizer\Normalizer
             new PackageHashNormalizer(),
             new RepositoriesHashNormalizer(),
             new VersionConstraintNormalizer(new Semver\VersionParser()),
-            new Normalizer\WithFinalNewLineNormalizer(),
+            new WithFinalNewLineNormalizer(),
         );
     }
 

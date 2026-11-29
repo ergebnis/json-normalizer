@@ -11,14 +11,14 @@ declare(strict_types=1);
  * @see https://github.com/ergebnis/json-normalizer
  */
 
-use Ergebnis\Json\Normalizer;
+use Ergebnis\Json\Normalizer\Format;
 
-return Normalizer\Format\Format::create(
-    Normalizer\Format\JsonEncodeOptions::fromInt(0),
-    Normalizer\Format\Indent::fromSizeAndStyle(
+return Format\Format::create(
+    Format\JsonEncodeOptions::fromInt(0),
+    Format\Indent::fromSizeAndStyle(
         2,
         'space',
     ),
-    Normalizer\Format\NewLine::fromString(\PHP_EOL),
+    Format\NewLine::fromString(\PHP_EOL),
     true,
 );

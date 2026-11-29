@@ -14,18 +14,18 @@ declare(strict_types=1);
 namespace Ergebnis\Json\Normalizer\Test\Fixture\FormatNormalizer\NormalizeNormalizesJson;
 
 use Ergebnis\Json\Json;
-use Ergebnis\Json\Normalizer;
+use Ergebnis\Json\Normalizer\Format;
 
 final class Scenario
 {
     private Json $input;
     private Json $output;
-    private Normalizer\Format\Format $format;
+    private Format\Format $format;
     private string $key;
 
     private function __construct(
         string $key,
-        Normalizer\Format\Format $format,
+        Format\Format $format,
         Json $input,
         Json $output
     ) {
@@ -37,7 +37,7 @@ final class Scenario
 
     public static function create(
         string $key,
-        Normalizer\Format\Format $format,
+        Format\Format $format,
         Json $input,
         Json $output
     ): self {
@@ -54,7 +54,7 @@ final class Scenario
         return $this->key;
     }
 
-    public function format(): Normalizer\Format\Format
+    public function format(): Format\Format
     {
         return $this->format;
     }
