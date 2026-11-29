@@ -106,12 +106,12 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
     }
 
     /**
-     * @return list<array{0: int, 1: string}>
+     * @return \Generator<string, array{0: int, 1: string}>
      */
     public static function provideJsonEncodeOptionsAndEncoded(): iterable
     {
-        yield from [
-            [
+        $values = [
+            'zero' => [
                 0,
                 <<<'JSON'
                     {
@@ -120,7 +120,7 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
                     }
                     JSON,
             ],
-            [
+            'json-unescaped-slashes' => [
                 \JSON_UNESCAPED_SLASHES,
                 <<<'JSON'
                     {
@@ -129,7 +129,7 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
                     }
                     JSON,
             ],
-            [
+            'json-unescaped-unicode' => [
                 \JSON_UNESCAPED_UNICODE,
                 <<<'JSON'
                     {
@@ -138,7 +138,7 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
                     }
                     JSON,
             ],
-            [
+            'json-unescaped-slashes-and-json-unescaped-unicode' => [
                 \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE,
                 <<<'JSON'
                     {
@@ -148,5 +148,12 @@ final class JsonEncodeOptionsTest extends Framework\TestCase
                     JSON,
             ],
         ];
+
+        foreach ($values as $key => [$value, $encoded]) {
+            yield $key => [
+                $value,
+                $encoded,
+            ];
+        }
     }
 }
