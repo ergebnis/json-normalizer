@@ -44,6 +44,203 @@ final class SchemaResolverTest extends Framework\TestCase
         self::assertSame($schema, $resolved);
     }
 
+    public function testResolveReturnsMergedSchemaWhenSchemaHasAllOf(): void
+    {
+        $resolver = SchemaResolver::create(SchemaLoader::create());
+
+        $resolved = $resolver->resolve(
+            Schema::fromObject((object) [
+                'allOf' => [
+                    (object) [
+                        'properties' => (object) [
+                            'name' => (object) [
+                                'type' => 'string',
+                            ],
+                        ],
+                        'required' => [
+                            'name',
+                        ],
+                    ],
+                    'not-a-schema',
+                    (object) [
+                        'additionalProperties' => false,
+                        'items' => (object) [
+                            'type' => 'string',
+                        ],
+                        'properties' => (object) [
+                            'homepage' => (object) [
+                                'type' => 'string',
+                            ],
+                            'url' => (object) [
+                                'type' => 'string',
+                            ],
+                        ],
+                        'required' => [
+                            'url',
+                        ],
+                    ],
+                ],
+                'required' => [
+                    'email',
+                ],
+                'type' => 'object',
+            ]),
+            self::parse('{"name":"foo","url":"https://example.org","email":"foo@example.org"}'),
+        );
+
+        $expected = (object) [
+            'additionalProperties' => false,
+            'items' => (object) [
+                'type' => 'string',
+            ],
+            'properties' => (object) [
+                'homepage' => (object) [
+                    'type' => 'string',
+                ],
+                'name' => (object) [
+                    'type' => 'string',
+                ],
+                'url' => (object) [
+                    'type' => 'string',
+                ],
+            ],
+            'required' => [
+                'email',
+                'name',
+                'url',
+            ],
+            'type' => 'object',
+        ];
+
+        self::assertEquals($expected, $resolved->toObject());
+
+        $expectedPropertyNames = [
+            'name',
+            'homepage',
+            'url',
+        ];
+
+        self::assertSame($expectedPropertyNames, $resolved->propertyNames());
+    }
+
+    public function testResolveReturnsMergedSchemaWhenSchemaHasAllOfWithSamePropertyInBranches(): void
+    {
+        $resolver = SchemaResolver::create(SchemaLoader::create());
+
+        $resolved = $resolver->resolve(
+            Schema::fromObject((object) [
+                'allOf' => [
+                    (object) [
+                        'properties' => (object) [
+                            'name' => (object) [
+                                'type' => 'string',
+                            ],
+                        ],
+                    ],
+                    (object) [
+                        'properties' => (object) [
+                            'name' => (object) [
+                                'minLength' => 1,
+                            ],
+                        ],
+                    ],
+                ],
+            ]),
+            self::parse('{"name":"foo"}'),
+        );
+
+        $expected = (object) [
+            'properties' => (object) [
+                'name' => (object) [
+                    'allOf' => [
+                        (object) [
+                            'type' => 'string',
+                        ],
+                        (object) [
+                            'minLength' => 1,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        self::assertEquals($expected, $resolved->toObject());
+    }
+
+    public function testResolveKeepsAdditionalPropertiesAndItemsOfSchemaWhenSchemaHasAllOf(): void
+    {
+        $resolver = SchemaResolver::create(SchemaLoader::create());
+
+        $resolved = $resolver->resolve(
+            Schema::fromObject((object) [
+                'additionalProperties' => true,
+                'allOf' => [
+                    (object) [
+                        'additionalProperties' => false,
+                        'items' => (object) [
+                            'type' => 'integer',
+                        ],
+                    ],
+                ],
+                'items' => (object) [
+                    'type' => 'string',
+                ],
+            ]),
+            self::parse('{}'),
+        );
+
+        $expected = (object) [
+            'additionalProperties' => true,
+            'items' => (object) [
+                'type' => 'string',
+            ],
+        ];
+
+        self::assertEquals($expected, $resolved->toObject());
+    }
+
+    public function testResolveReturnsMergedSchemaWhenBranchOfAllOfHasReference(): void
+    {
+        $storage = new SchemaStorage();
+
+        $storage->addSchema('https://example.org/schema.json', (object) [
+            'definitions' => (object) [
+                'person' => (object) [
+                    'properties' => (object) [
+                        'name' => (object) [
+                            'type' => 'string',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        $resolver = SchemaResolver::create(SchemaLoader::fromStorage($storage));
+
+        $resolved = $resolver->resolve(
+            Schema::fromObject((object) [
+                'allOf' => [
+                    (object) [
+                        '$ref' => 'https://example.org/schema.json#/definitions/person',
+                    ],
+                ],
+                'type' => 'object',
+            ]),
+            self::parse('{"name":"foo"}'),
+        );
+
+        $expected = (object) [
+            'properties' => (object) [
+                'name' => (object) [
+                    'type' => 'string',
+                ],
+            ],
+            'type' => 'object',
+        ];
+
+        self::assertEquals($expected, $resolved->toObject());
+    }
+
     public function testResolveReturnsSchemaOfFirstMatchingBranchWhenSchemaHasAnyOf(): void
     {
         $resolver = self::resolver();
