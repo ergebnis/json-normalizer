@@ -44,21 +44,21 @@ final class ReplaceTildeWithCaret implements Rule
             'Replaces version ranges with a tilde with version ranges with a caret in version constraints where they are equivalent.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "~4.1"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "~4.1"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.1"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.1"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

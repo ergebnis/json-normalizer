@@ -44,21 +44,21 @@ final class Sort implements Rule
             'Sorts or-constraints and and-constraints in version constraints by version.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^5.0 || ^4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^5.0 || ^4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0 || ^5.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0 || ^5.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

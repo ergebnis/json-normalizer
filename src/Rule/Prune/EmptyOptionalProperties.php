@@ -49,39 +49,39 @@ final class EmptyOptionalProperties implements Rule
             'Removes properties that the schema lists but does not require when their value is an empty array, an empty object, or null.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "name": "ergebnis/json-normalizer",
-    "keywords": [],
-    "extra": {}
-}
+                    {
+                        "name": "ergebnis/json-normalizer",
+                        "keywords": [],
+                        "extra": {}
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "name": "ergebnis/json-normalizer"
-}
+                    {
+                        "name": "ergebnis/json-normalizer"
+                    }
 
-JSON,
+                    JSON,
             )->withSchema(<<<'JSON'
-{
-    "type": "object",
-    "properties": {
-        "name": {
-            "type": "string"
-        },
-        "keywords": {
-            "type": "array"
-        },
-        "extra": {
-            "type": "object"
-        }
-    },
-    "required": [
-        "name"
-    ]
-}
+                {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "keywords": {
+                            "type": "array"
+                        },
+                        "extra": {
+                            "type": "object"
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ]
+                }
 
-JSON),
+                JSON),
         );
     }
 

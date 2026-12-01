@@ -55,24 +55,24 @@ final class MergeDuplicateExtensions implements Rule
             'Renames extensions in package links to lower case with spaces replaced by hyphens, and merges the version constraints of extensions that then have the same name.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ext-json": "^1.0",
-        "php": "^8.0",
-        "ext-JSON": "^2.0"
-    }
-}
+                    {
+                        "require": {
+                            "ext-json": "^1.0",
+                            "php": "^8.0",
+                            "ext-JSON": "^2.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ext-json": "^2.0||^1.0",
-        "php": "^8.0"
-    }
-}
+                    {
+                        "require": {
+                            "ext-json": "^2.0||^1.0",
+                            "php": "^8.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

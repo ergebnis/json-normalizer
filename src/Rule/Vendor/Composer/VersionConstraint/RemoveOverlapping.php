@@ -45,21 +45,21 @@ final class RemoveOverlapping implements Rule
             'Removes or-constraints that other or-constraints with a caret or a tilde already cover from version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0 || ^4.1"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0 || ^4.1"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

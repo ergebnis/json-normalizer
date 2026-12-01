@@ -49,35 +49,35 @@ final class PropertiesBySchema implements Rule
             'Sorts the properties of objects in the order in which the schema lists them, and keeps properties that the schema does not list after them, in their order.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "license": "MIT",
-    "type": "library",
-    "name": "ergebnis/json-normalizer"
-}
+                    {
+                        "license": "MIT",
+                        "type": "library",
+                        "name": "ergebnis/json-normalizer"
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "name": "ergebnis/json-normalizer",
-    "license": "MIT",
-    "type": "library"
-}
+                    {
+                        "name": "ergebnis/json-normalizer",
+                        "license": "MIT",
+                        "type": "library"
+                    }
 
-JSON,
+                    JSON,
             )->withSchema(<<<'JSON'
-{
-    "type": "object",
-    "properties": {
-        "name": {
-            "type": "string"
-        },
-        "license": {
-            "type": "string"
-        }
-    }
-}
+                {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "license": {
+                            "type": "string"
+                        }
+                    }
+                }
 
-JSON),
+                JSON),
         );
     }
 

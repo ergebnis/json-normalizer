@@ -49,32 +49,32 @@ final class PropertiesByName implements Rule
             'Sorts the properties of objects that the schema does not list by name, after the properties that it lists.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "name": "ergebnis/json-normalizer",
-    "type": "library",
-    "license": "MIT"
-}
+                    {
+                        "name": "ergebnis/json-normalizer",
+                        "type": "library",
+                        "license": "MIT"
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "name": "ergebnis/json-normalizer",
-    "license": "MIT",
-    "type": "library"
-}
+                    {
+                        "name": "ergebnis/json-normalizer",
+                        "license": "MIT",
+                        "type": "library"
+                    }
 
-JSON,
+                    JSON,
             )->withSchema(<<<'JSON'
-{
-    "type": "object",
-    "properties": {
-        "name": {
-            "type": "string"
-        }
-    }
-}
+                {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        }
+                    }
+                }
 
-JSON),
+                JSON),
         );
     }
 

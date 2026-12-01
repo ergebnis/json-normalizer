@@ -48,33 +48,33 @@ final class SortProperties implements Rule
             'Sorts the properties of `config` by name.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "config": {
-        "sort-packages": true,
-        "platform": {
-            "php": "7.4.33"
-        },
-        "allow-plugins": {
-            "ergebnis/composer-normalize": true
-        }
-    }
-}
+                    {
+                        "config": {
+                            "sort-packages": true,
+                            "platform": {
+                                "php": "7.4.33"
+                            },
+                            "allow-plugins": {
+                                "ergebnis/composer-normalize": true
+                            }
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "config": {
-        "allow-plugins": {
-            "ergebnis/composer-normalize": true
-        },
-        "platform": {
-            "php": "7.4.33"
-        },
-        "sort-packages": true
-    }
-}
+                    {
+                        "config": {
+                            "allow-plugins": {
+                                "ergebnis/composer-normalize": true
+                            },
+                            "platform": {
+                                "php": "7.4.33"
+                            },
+                            "sort-packages": true
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

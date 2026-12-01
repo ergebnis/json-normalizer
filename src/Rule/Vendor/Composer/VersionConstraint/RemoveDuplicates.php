@@ -44,21 +44,21 @@ final class RemoveDuplicates implements Rule
             'Removes duplicate or-constraints and and-constraints from version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0 || ^4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0 || ^4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }
