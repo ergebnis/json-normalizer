@@ -42,7 +42,7 @@ final class Constraints
 
         try {
             $versionParser->parseConstraints($versionConstraint);
-        } catch (\UnexpectedValueException $exception) {
+        } catch (\UnexpectedValueException $unexpectedValueException) {
             return false;
         }
 

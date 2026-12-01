@@ -52,13 +52,15 @@ final class SchemaTest extends Framework\TestCase
 
     public function testPropertyNamesReturnsNamesInSchemaOrderWhenSchemaHasProperties(): void
     {
+        $properties = new \stdClass();
+
+        $properties->name = new \stdClass();
+        $properties->description = new \stdClass();
+        $properties->{'10'} = new \stdClass();
+        $properties->authors = new \stdClass();
+
         $schema = Schema::fromObject((object) [
-            'properties' => (object) [
-                'name' => (object) [],
-                'description' => (object) [],
-                '10' => (object) [],
-                'authors' => (object) [],
-            ],
+            'properties' => $properties,
         ]);
 
         $expected = [

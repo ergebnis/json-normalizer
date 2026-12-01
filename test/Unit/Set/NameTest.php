@@ -40,11 +40,11 @@ final class NameTest extends Framework\TestCase
     public static function provideValueThatIsNotAtSignFollowedByKebabCaseSegments(): iterable
     {
         $values = [
-            'empty' => '',
             'at-sign-only' => '@',
-            'without-at-sign' => 'composer-json',
-            'upper-case' => '@Composer-json',
+            'empty' => '',
             'trailing-slash' => '@vendor/composer/',
+            'upper-case' => '@Composer-json',
+            'without-at-sign' => 'composer-json',
         ];
 
         foreach ($values as $key => $value) {

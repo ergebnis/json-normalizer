@@ -37,8 +37,8 @@ final class WildcardTest extends Framework\TestCase
         $values = [
             'empty' => '',
             'no-wildcard' => 'foo/bar',
-            'wildcard-only' => '*',
             'wildcard-at-end' => 'foo/*',
+            'wildcard-only' => '*',
             'wildcards-at-end' => 'foo/**',
         ];
 
@@ -102,25 +102,25 @@ final class WildcardTest extends Framework\TestCase
                 'foo/bar',
                 0,
             ],
-            'less' => [
-                'bar/baz',
-                'foo/bar',
-                -1,
-            ],
             'greater' => [
                 'foo/bar',
                 'bar/baz',
                 1,
             ],
-            'wildcard-after-name-in-group' => [
-                'foo/*',
-                'foo/zzz',
-                1,
+            'less' => [
+                'bar/baz',
+                'foo/bar',
+                -1,
             ],
             'name-before-wildcard-in-group' => [
                 'foo/zzz',
                 'foo/*',
                 -1,
+            ],
+            'wildcard-after-name-in-group' => [
+                'foo/*',
+                'foo/zzz',
+                1,
             ],
             'wildcard-only-after-everything' => [
                 '*',

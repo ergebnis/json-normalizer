@@ -194,13 +194,13 @@ final class ComposerJsonTest extends Framework\TestCase
     public static function provideRuleAndPointerThatIsNotSkipped(): iterable
     {
         $values = [
+            'bin at /repositories' => [
+                'vendor/composer/bin/sort-elements',
+                '/repositories',
+            ],
             'prune at /config' => [
                 'prune/empty-optional-properties',
                 '/config',
-            ],
-            'sort by schema at /config/platform' => [
-                'sort/properties-by-schema',
-                '/config/platform',
             ],
             'sort by name at /extra/patches' => [
                 'sort/properties-by-name',
@@ -210,13 +210,13 @@ final class ComposerJsonTest extends Framework\TestCase
                 'sort/properties-by-name',
                 '/extra/patches/vendor~1package/0',
             ],
+            'sort by schema at /config/platform' => [
+                'sort/properties-by-schema',
+                '/config/platform',
+            ],
             'sort by schema at /repositories/0' => [
                 'sort/properties-by-schema',
                 '/repositories/0',
-            ],
-            'bin at /repositories' => [
-                'vendor/composer/bin/sort-elements',
-                '/repositories',
             ],
         ];
 

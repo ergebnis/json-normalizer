@@ -43,16 +43,16 @@ final class NameTest extends Framework\TestCase
     public static function provideValueThatIsNotKebabCaseSegments(): iterable
     {
         $values = [
-            'empty' => '',
-            'leading-slash' => '/sort/properties-by-name',
-            'trailing-slash' => 'sort/properties-by-name/',
-            'double-slash' => 'sort//properties-by-name',
-            'upper-case' => 'Sort/properties-by-name',
-            'snake-case' => 'sort/properties_by_name',
-            'leading-hyphen' => 'sort/-properties',
-            'trailing-hyphen' => 'sort/properties-',
             'double-hyphen' => 'sort/properties--by-name',
+            'double-slash' => 'sort//properties-by-name',
+            'empty' => '',
             'leading-digit' => '1sort/properties',
+            'leading-hyphen' => 'sort/-properties',
+            'leading-slash' => '/sort/properties-by-name',
+            'snake-case' => 'sort/properties_by_name',
+            'trailing-hyphen' => 'sort/properties-',
+            'trailing-slash' => 'sort/properties-by-name/',
+            'upper-case' => 'Sort/properties-by-name',
             'whitespace' => 'sort/properties by name',
         ];
 
@@ -79,10 +79,10 @@ final class NameTest extends Framework\TestCase
     public static function provideValueThatIsKebabCaseSegments(): iterable
     {
         $values = [
+            'digits' => 'vendor/composer/psr4/sort',
+            'four-segments' => 'vendor/composer/bin/sort-elements',
             'one-segment' => 'sort',
             'two-segments' => 'sort/properties-by-name',
-            'four-segments' => 'vendor/composer/bin/sort-elements',
-            'digits' => 'vendor/composer/psr4/sort',
         ];
 
         foreach ($values as $key => $value) {

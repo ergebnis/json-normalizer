@@ -252,12 +252,12 @@ final class SchemaResolverTest extends Framework\TestCase
                         'type' => 'string',
                     ],
                     (object) [
-                        'type' => 'object',
                         'title' => 'first',
+                        'type' => 'object',
                     ],
                     (object) [
-                        'type' => 'object',
                         'title' => 'second',
+                        'type' => 'object',
                     ],
                 ],
             ]),
@@ -265,8 +265,8 @@ final class SchemaResolverTest extends Framework\TestCase
         );
 
         $expected = (object) [
-            'type' => 'object',
             'title' => 'first',
+            'type' => 'object',
         ];
 
         self::assertEquals($expected, $resolved->toObject());
@@ -303,12 +303,12 @@ final class SchemaResolverTest extends Framework\TestCase
                         'type' => 'array',
                     ],
                     (object) [
-                        'type' => 'string',
                         'title' => 'first',
+                        'type' => 'string',
                     ],
                     (object) [
-                        'type' => 'string',
                         'title' => 'second',
+                        'type' => 'string',
                     ],
                 ],
             ]),
@@ -316,8 +316,8 @@ final class SchemaResolverTest extends Framework\TestCase
         );
 
         $expected = (object) [
-            'type' => 'string',
             'title' => 'first',
+            'type' => 'string',
         ];
 
         self::assertEquals($expected, $resolved->toObject());
@@ -358,8 +358,8 @@ final class SchemaResolverTest extends Framework\TestCase
         $storage->addSchema('https://example.org/schema.json', (object) [
             'definitions' => (object) [
                 'name' => (object) [
-                    'type' => 'string',
                     'title' => 'name',
+                    'type' => 'string',
                 ],
             ],
         ]);
@@ -381,8 +381,8 @@ final class SchemaResolverTest extends Framework\TestCase
         );
 
         $expected = (object) [
-            'type' => 'string',
             'title' => 'name',
+            'type' => 'string',
         ];
 
         self::assertEquals($expected, $resolved->toObject());
@@ -394,13 +394,13 @@ final class SchemaResolverTest extends Framework\TestCase
 
         $property = $resolver->property(
             Schema::fromObject((object) [
+                'additionalProperties' => (object) [
+                    'type' => 'boolean',
+                ],
                 'properties' => (object) [
                     'name' => (object) [
                         'type' => 'string',
                     ],
-                ],
-                'additionalProperties' => (object) [
-                    'type' => 'boolean',
                 ],
             ]),
             'name',
@@ -435,13 +435,13 @@ final class SchemaResolverTest extends Framework\TestCase
 
         $property = $resolver->property(
             Schema::fromObject((object) [
+                'additionalProperties' => (object) [
+                    'type' => 'boolean',
+                ],
                 'properties' => (object) [
                     'name' => (object) [
                         'type' => 'string',
                     ],
-                ],
-                'additionalProperties' => (object) [
-                    'type' => 'boolean',
                 ],
             ]),
             'license',
