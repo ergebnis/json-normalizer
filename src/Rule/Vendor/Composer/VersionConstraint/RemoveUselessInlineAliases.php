@@ -44,21 +44,21 @@ final class RemoveUselessInlineAliases implements Rule
             'Removes inline aliases that alias a version to itself from version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "4.1.0 as 4.1.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "4.1.0 as 4.1.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "4.1.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "4.1.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

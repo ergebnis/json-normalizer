@@ -44,21 +44,21 @@ final class RemoveExtraSpaces implements Rule
             'Replaces consecutive spaces in version constraints with a single space.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0  ||  ^5.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0  ||  ^5.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0 || ^5.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0 || ^5.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

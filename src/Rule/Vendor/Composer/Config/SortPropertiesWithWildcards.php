@@ -57,29 +57,29 @@ final class SortPropertiesWithWildcards implements Rule
             'Sorts the properties of `config.allow-plugins` and `config.preferred-install` by name, with a wildcard after every other character, unless a name has a wildcard other than at its end.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "config": {
-        "allow-plugins": {
-            "foo/*": true,
-            "bar/baz": true,
-            "foo/bar": false
-        }
-    }
-}
+                    {
+                        "config": {
+                            "allow-plugins": {
+                                "foo/*": true,
+                                "bar/baz": true,
+                                "foo/bar": false
+                            }
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "config": {
-        "allow-plugins": {
-            "bar/baz": true,
-            "foo/bar": false,
-            "foo/*": true
-        }
-    }
-}
+                    {
+                        "config": {
+                            "allow-plugins": {
+                                "bar/baz": true,
+                                "foo/bar": false,
+                                "foo/*": true
+                            }
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

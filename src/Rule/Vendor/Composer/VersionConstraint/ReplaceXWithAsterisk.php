@@ -44,21 +44,21 @@ final class ReplaceXWithAsterisk implements Rule
             'Replaces the wildcard `x` with `*` in version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "4.x"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "4.x"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "4.*"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "4.*"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

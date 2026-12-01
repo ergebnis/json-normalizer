@@ -248,14 +248,14 @@ final class NormalizerTest extends Framework\TestCase
     public function testNormalizeReturnsResultWithoutChangesWhenConfigurationHasNoRules(): void
     {
         $raw = Parser\Raw::fromString(<<<'JSON'
-{
-    "bin": [
-        "b",
-        "a"
-    ]
-}
+            {
+                "bin": [
+                    "b",
+                    "a"
+                ]
+            }
 
-JSON);
+            JSON);
 
         $normalizer = Normalizer::create(Configuration::create());
 
@@ -302,14 +302,14 @@ JSON);
         $result = $normalizer->normalize($raw);
 
         $expected = <<<'JSON'
-{
-  "bin": [
-    "b",
-    "a"
-  ]
-}
+            {
+              "bin": [
+                "b",
+                "a"
+              ]
+            }
 
-JSON;
+            JSON;
 
         self::assertSame($expected, $result->output()->toString());
         self::assertSame([], $result->changes());

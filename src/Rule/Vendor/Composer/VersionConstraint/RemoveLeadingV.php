@@ -44,21 +44,21 @@ final class RemoveLeadingV implements Rule
             'Removes the prefix `v` from versions in version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^v4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^v4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "^4.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "^4.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

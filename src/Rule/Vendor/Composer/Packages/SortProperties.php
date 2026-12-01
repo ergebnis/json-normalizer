@@ -60,25 +60,25 @@ final class SortProperties implements Rule
             'Sorts package links with platform packages first, the way Composer sorts them.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json": "^1.0",
-        "ext-json": "*",
-        "php": "^8.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json": "^1.0",
+                            "ext-json": "*",
+                            "php": "^8.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "php": "^8.0",
-        "ext-json": "*",
-        "ergebnis/json": "^1.0"
-    }
-}
+                    {
+                        "require": {
+                            "php": "^8.0",
+                            "ext-json": "*",
+                            "ergebnis/json": "^1.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

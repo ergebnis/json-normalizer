@@ -44,21 +44,21 @@ final class MoveDevAffix implements Rule
             'Moves `dev` to the end of numeric branch names and to the start of other branch names in version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "main-dev"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "main-dev"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "dev-main"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "dev-main"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

@@ -44,21 +44,21 @@ final class ReplaceWildcardWithTilde implements Rule
             'Replaces version ranges with a wildcard with version ranges with a tilde in version constraints.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "4.1.*"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "4.1.*"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": "~4.1.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": "~4.1.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

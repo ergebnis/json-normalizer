@@ -48,23 +48,23 @@ final class SortElements implements Rule
             'Sorts the elements of `bin` by value.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "bin": [
-        "bin/b",
-        "bin/a"
-    ]
-}
+                    {
+                        "bin": [
+                            "bin/b",
+                            "bin/a"
+                        ]
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "bin": [
-        "bin/a",
-        "bin/b"
-    ]
-}
+                    {
+                        "bin": [
+                            "bin/a",
+                            "bin/b"
+                        ]
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

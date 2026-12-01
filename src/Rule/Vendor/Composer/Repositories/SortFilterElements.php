@@ -56,37 +56,37 @@ final class SortFilterElements implements Rule
             'Sorts the elements of `exclude` and `only` of repositories by value, with a wildcard after every other character, unless a value has a wildcard other than at its end.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://packages.example.org",
-            "only": [
-                "foo/*",
-                "bar/baz",
-                "foo/bar"
-            ]
-        }
-    ]
-}
+                    {
+                        "repositories": [
+                            {
+                                "type": "composer",
+                                "url": "https://packages.example.org",
+                                "only": [
+                                    "foo/*",
+                                    "bar/baz",
+                                    "foo/bar"
+                                ]
+                            }
+                        ]
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://packages.example.org",
-            "only": [
-                "bar/baz",
-                "foo/bar",
-                "foo/*"
-            ]
-        }
-    ]
-}
+                    {
+                        "repositories": [
+                            {
+                                "type": "composer",
+                                "url": "https://packages.example.org",
+                                "only": [
+                                    "bar/baz",
+                                    "foo/bar",
+                                    "foo/*"
+                                ]
+                            }
+                        ]
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }

@@ -44,21 +44,21 @@ final class NormalizeSeparators implements Rule
             'Separates or-constraints with `||` and and-constraints with a space.',
             Rule\Example::create(
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": ">=4.0,<4.5|^5.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": ">=4.0,<4.5|^5.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
                 <<<'JSON'
-{
-    "require": {
-        "ergebnis/json-normalizer": ">=4.0 <4.5 || ^5.0"
-    }
-}
+                    {
+                        "require": {
+                            "ergebnis/json-normalizer": ">=4.0 <4.5 || ^5.0"
+                        }
+                    }
 
-JSON,
+                    JSON,
             ),
         );
     }
