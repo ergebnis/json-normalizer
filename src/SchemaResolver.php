@@ -39,6 +39,39 @@ final class SchemaResolver
         $object = $schema->toObject();
 
         /**
+         * @see https://json-schema.org/understanding-json-schema/reference/combining.html#allof
+         */
+        if (
+            \property_exists($object, 'allOf')
+            && \is_array($object->allOf)
+        ) {
+            $branches = $object->allOf;
+
+            $merged = (object) \get_object_vars($object);
+
+            unset($merged->allOf);
+
+            foreach ($branches as $branch) {
+                if (!\is_object($branch)) {
+                    continue;
+                }
+
+                $merged = self::merge(
+                    $merged,
+                    $this->resolve(
+                        Schema::fromObject($branch),
+                        $node,
+                    )->toObject(),
+                );
+            }
+
+            return $this->resolve(
+                Schema::fromObject($merged),
+                $node,
+            );
+        }
+
+        /**
          * @see https://json-schema.org/understanding-json-schema/reference/combining.html#anyof
          */
         if (
@@ -158,6 +191,77 @@ final class SchemaResolver
         }
 
         return Schema::fromObject(new \stdClass());
+    }
+
+    private static function merge(
+        \stdClass $schema,
+        object $other
+    ): \stdClass {
+        if (
+            \property_exists($other, 'properties')
+            && \is_object($other->properties)
+        ) {
+            $properties = [];
+
+            if (
+                \property_exists($schema, 'properties')
+                && \is_object($schema->properties)
+            ) {
+                $properties = \get_object_vars($schema->properties);
+            }
+
+            foreach (\get_object_vars($other->properties) as $name => $propertySchema) {
+                if (!\array_key_exists($name, $properties)) {
+                    $properties[$name] = $propertySchema;
+
+                    continue;
+                }
+
+                $properties[$name] = (object) [
+                    'allOf' => [
+                        $properties[$name],
+                        $propertySchema,
+                    ],
+                ];
+            }
+
+            $schema->properties = (object) $properties;
+        }
+
+        if (
+            \property_exists($other, 'required')
+            && \is_array($other->required)
+        ) {
+            $required = [];
+
+            if (
+                \property_exists($schema, 'required')
+                && \is_array($schema->required)
+            ) {
+                $required = $schema->required;
+            }
+
+            $schema->required = \array_merge(
+                $required,
+                $other->required,
+            );
+        }
+
+        $keywords = [
+            'additionalProperties',
+            'items',
+        ];
+
+        foreach ($keywords as $keyword) {
+            if (
+                \property_exists($other, $keyword)
+                && !\property_exists($schema, $keyword)
+            ) {
+                $schema->{$keyword} = $other->{$keyword};
+            }
+        }
+
+        return $schema;
     }
 
     /**
