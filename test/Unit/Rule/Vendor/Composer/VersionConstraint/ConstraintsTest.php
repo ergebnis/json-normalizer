@@ -139,9 +139,9 @@ final class ConstraintsTest extends Framework\TestCase
     public static function provideUnparsableVersionConstraint(): iterable
     {
         $values = [
-            'empty' => '',
-            'double-comma' => '>2.0,,<=3.0',
             'caret-only' => '^',
+            'double-comma' => '>2.0,,<=3.0',
+            'empty' => '',
             'unknown-stability' => '1.0.0-meh',
         ];
 

@@ -34,6 +34,9 @@ final class ComposerJson implements Set
         return Set\Name::fromString('@composer-json');
     }
 
+    /**
+     * @return list<Rule>
+     */
     public function rules(): array
     {
         return [
@@ -61,6 +64,9 @@ final class ComposerJson implements Set
         ];
     }
 
+    /**
+     * @return list<Skip>
+     */
     public function skips(): array
     {
         $orderMatters = Pointer\Specification::anyOf(

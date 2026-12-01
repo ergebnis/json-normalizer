@@ -65,11 +65,17 @@ final class ListedSet implements Set
         return $this->name;
     }
 
+    /**
+     * @return list<Rule>
+     */
     public function rules(): array
     {
         return $this->rules;
     }
 
+    /**
+     * @return list<Skip>
+     */
     public function skips(): array
     {
         return $this->skips;

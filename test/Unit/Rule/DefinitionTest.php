@@ -55,8 +55,8 @@ final class DefinitionTest extends Framework\TestCase
     {
         $values = [
             'empty' => '',
-            'space' => ' ',
             'new-line-and-tab' => "\n\t",
+            'space' => ' ',
         ];
 
         foreach ($values as $key => $value) {

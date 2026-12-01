@@ -145,12 +145,27 @@ final class NormalizerTest extends Framework\TestCase
 
         $normalizer->normalize($raw);
 
+        $schemas = [];
+
+        foreach ($rule->schemas() as $jsonPointer => $schema) {
+            $schemas[] = [
+                $jsonPointer,
+                $schema,
+            ];
+        }
+
         $expected = [
-            '/name' => null,
-            '' => null,
+            [
+                '/name',
+                null,
+            ],
+            [
+                '',
+                null,
+            ],
         ];
 
-        self::assertSame($expected, $rule->schemas());
+        self::assertSame($expected, $schemas);
     }
 
     public function testNormalizePassesSchemaOfNodeToRule(): void
@@ -165,7 +180,7 @@ final class NormalizerTest extends Framework\TestCase
 
         $normalizer->normalize($raw);
 
-        $schemas = \array_map(static function (?Schema $schema): ?string {
+        $described = \array_map(static function (?Schema $schema): ?string {
             if (!$schema instanceof Schema) {
                 return null;
             }
@@ -191,13 +206,40 @@ final class NormalizerTest extends Framework\TestCase
             );
         }, $rule->schemas());
 
+        $schemas = [];
+
+        foreach ($described as $jsonPointer => $description) {
+            $schemas[] = [
+                $jsonPointer,
+                $description,
+            ];
+        }
+
         $expected = [
-            '/name' => 'string: ',
-            '/authors/0/name' => 'string: ',
-            '/authors/0' => 'object: name',
-            '/authors' => 'array: ',
-            '/license' => ': ',
-            '' => 'object: name, authors',
+            [
+                '/name',
+                'string: ',
+            ],
+            [
+                '/authors/0/name',
+                'string: ',
+            ],
+            [
+                '/authors/0',
+                'object: name',
+            ],
+            [
+                '/authors',
+                'array: ',
+            ],
+            [
+                '/license',
+                ': ',
+            ],
+            [
+                '',
+                'object: name, authors',
+            ],
         ];
 
         self::assertSame($expected, $schemas);
