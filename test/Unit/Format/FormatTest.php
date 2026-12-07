@@ -177,20 +177,26 @@ final class FormatTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideWhitespaceWithoutNewLine(): iterable
     {
         $characters = [
-            ' ',
-            "\t",
+            'space' => ' ',
+            'tab' => "\t",
         ];
 
-        foreach ($characters as $one) {
-            foreach ($characters as $two) {
+        foreach ($characters as $oneKey => $one) {
+            foreach ($characters as $twoKey => $two) {
                 $whitespace = $one . $two;
 
-                yield [
+                $key = \sprintf(
+                    '%s-%s',
+                    $oneKey,
+                    $twoKey,
+                );
+
+                yield $key => [
                     $whitespace,
                 ];
             }
@@ -218,22 +224,28 @@ final class FormatTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideWhitespaceWithNewLine(): iterable
     {
         $characters = [
-            '',
-            ' ',
-            "\t",
-            \PHP_EOL,
+            'empty' => '',
+            'new-line' => \PHP_EOL,
+            'space' => ' ',
+            'tab' => "\t",
         ];
 
-        foreach ($characters as $before) {
-            foreach ($characters as $after) {
+        foreach ($characters as $beforeKey => $before) {
+            foreach ($characters as $afterKey => $after) {
                 $whitespace = $before . \PHP_EOL . $after;
 
-                yield [
+                $key = \sprintf(
+                    '%s-new-line-%s',
+                    $beforeKey,
+                    $afterKey,
+                );
+
+                yield $key => [
                     $whitespace,
                 ];
             }

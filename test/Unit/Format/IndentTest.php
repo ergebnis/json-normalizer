@@ -107,7 +107,7 @@ final class IndentTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: int, 1: string, 2: string}>
+     * @return \Generator<string, array{0: int, 1: string, 2: string}>
      */
     public static function provideSizeStyleAndIndentString(): iterable
     {
@@ -118,7 +118,13 @@ final class IndentTest extends Framework\TestCase
                     $size,
                 );
 
-                yield [
+                $key = \sprintf(
+                    '%s-%d',
+                    $style,
+                    $size,
+                );
+
+                yield $key => [
                     $size,
                     $style,
                     $string,
@@ -166,18 +172,24 @@ final class IndentTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideValidIndentString(): iterable
     {
         foreach (self::sizes() as $size) {
-            foreach (Format\Indent::CHARACTERS as $character) {
+            foreach (Format\Indent::CHARACTERS as $style => $character) {
                 $string = \str_repeat(
                     $character,
                     $size,
                 );
 
-                yield [
+                $key = \sprintf(
+                    '%s-%d',
+                    $style,
+                    $size,
+                );
+
+                yield $key => [
                     $string,
                 ];
             }
