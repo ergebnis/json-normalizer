@@ -57,7 +57,7 @@ final class JsonEncodeNormalizerTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: int}>
+     * @return \Generator<string, array{0: int}>
      */
     public static function provideJsonEncodeOptions(): iterable
     {
@@ -86,7 +86,12 @@ final class JsonEncodeNormalizerTest extends Framework\TestCase
                 0,
             );
 
-            yield [
+            $key = \sprintf(
+                'json-encode-options-%d',
+                $jsonEncodeOptions,
+            );
+
+            yield $key => [
                 $jsonEncodeOptions,
             ];
         }

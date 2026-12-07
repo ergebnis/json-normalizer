@@ -37,24 +37,24 @@ final class NewLineTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideInvalidNewLineString(): iterable
     {
-        $strings = [
-            "\t",
-            " \r ",
-            " \r\n ",
-            " \n ",
-            ' ',
-            "\f",
-            "\x0b",
-            "\x85",
+        $values = [
+            'form-feed' => "\f",
+            'next-line' => "\x85",
+            'space' => ' ',
+            'space-carriage-return-line-feed-space' => " \r\n ",
+            'space-carriage-return-space' => " \r ",
+            'space-line-feed-space' => " \n ",
+            'tab' => "\t",
+            'vertical-tab' => "\x0b",
         ];
 
-        foreach ($strings as $string) {
-            yield [
-                $string,
+        foreach ($values as $key => $value) {
+            yield $key => [
+                $value,
             ];
         }
     }
@@ -70,19 +70,19 @@ final class NewLineTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideValidNewLineString(): iterable
     {
-        $strings = [
-            "\n",
-            "\r",
-            "\r\n",
+        $values = [
+            'carriage-return' => "\r",
+            'carriage-return-line-feed' => "\r\n",
+            'line-feed' => "\n",
         ];
 
-        foreach ($strings as $string) {
-            yield [
-                $string,
+        foreach ($values as $key => $value) {
+            yield $key => [
+                $value,
             ];
         }
     }
@@ -127,18 +127,18 @@ final class NewLineTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideNewLine(): iterable
     {
         $values = [
-            "\r\n",
-            "\n",
-            "\r",
+            'carriage-return' => "\r",
+            'carriage-return-line-feed' => "\r\n",
+            'line-feed' => "\n",
         ];
 
-        foreach ($values as $newLine) {
-            yield [
+        foreach ($values as $key => $newLine) {
+            yield $key => [
                 $newLine,
             ];
         }
