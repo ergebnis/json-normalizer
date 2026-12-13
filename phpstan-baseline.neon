@@ -157,7 +157,7 @@ parameters:
 			path: src/Vendor/Composer/RepositoriesHashNormalizer.php
 
 		-
-			message: '#^Parameter \#1 \$config of method Ergebnis\\Json\\Normalizer\\Vendor\\Composer\\WildcardSorter\:\:sortPropertyWithWildcard\(\) expects array\<string, mixed\>, array given\.$#'
+			message: '#^Parameter \#1 \$config of method Ergebnis\\Json\\Normalizer\\Vendor\\Composer\\WildcardSorter\:\:sortPropertyWithWildcard\(\) expects array\<string, mixed\>, array\<mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Vendor/Composer/RepositoriesHashNormalizer.php
