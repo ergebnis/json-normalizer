@@ -42,7 +42,7 @@ This project comes with the following generic normalizers:
 - [`Ergebnis\Json\Normalizer\WithFinalNewLineNormalizer`](#withfinalnewlinenormalizer)
 - [`Ergebnis\Json\Normalizer\WithoutFinalNewLineNormalizer`](#withoutfinalnewlinenormalizer)
 
-:bulb: All of these normalizers implement the `Ergebnis\Json\Normalizer\Normalizer`.
+💡 All of these normalizers implement the `Ergebnis\Json\Normalizer\Normalizer`.
 
 #### `CallableNormalizer`
 
@@ -125,7 +125,7 @@ $normalized = $normalizer->normalize($json);
 
 The normalized version will now contain the result of applying all normalizers in a chain, one after another.
 
-:bulb: Be careful with the order of the normalizers, as one normalizer might override changes a previous normalizer applied.
+💡 Be careful with the order of the normalizers, as one normalizer might override changes a previous normalizer applied.
 
 #### `FormatNormalizer`
 
@@ -231,7 +231,7 @@ $normalized = $normalizer->normalize($json);
 
 The normalized version will now be encoded with `$jsonEncodeOptions`.
 
-:bulb: For reference, see [`json_encode()`](http://php.net/manual/en/function.json-encode.php) and the corresponding [JSON constants](http://php.net/manual/en/json.constants.php).
+💡 For reference, see [`json_encode()`](http://php.net/manual/en/function.json-encode.php) and the corresponding [JSON constants](http://php.net/manual/en/json.constants.php).
 
 #### `SchemaNormalizer`
 
@@ -346,7 +346,7 @@ $normalizer = new Normalizer\SchemaNormalizer(
 $normalized = $normalizer->normalize($json);
 ```
 
-:bulb: For more information about JSON schema, visit [json-schema.org](http://json-schema.org).
+💡 For more information about JSON schema, visit [json-schema.org](http://json-schema.org).
 
 #### `WithFinalNewLineNormalizer`
 
@@ -450,7 +450,7 @@ When `composer.json` contains any configuration in the
 
 sections, the `Vendor\Composer\PackageHashNormalizer` will sort the packages in these sections.
 
-:bulb: This transfers the behaviour from using the [`--sort-packages`](https://getcomposer.org/doc/03-cli.md#require) or [`sort-packages`](https://getcomposer.org/doc/06-config.md#sort-packages) configuration flag in `require` and `require-dev` to other sections.
+💡 This transfers the behaviour from using the [`--sort-packages`](https://getcomposer.org/doc/03-cli.md#require) or [`sort-packages`](https://getcomposer.org/doc/06-config.md#sort-packages) configuration flag in `require` and `require-dev` to other sections.
 
 #### `Vendor\Composer\RepositoriesHashNormalizer`
 
