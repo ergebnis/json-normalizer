@@ -298,7 +298,7 @@ $normalizer = new Normalizer\SchemaNormalizer(
 $normalized = $normalizer->normalize($json);
 ```
 
-The normalized version will now be structured according to the JSON schema (in this simple case, properties will be reordered as found in the schema and additional properties will be ordered by name). Internally, the `SchemaNormalizer` uses [`justinrainbow/json-schema`](https://github.com/justinrainbow/json-schema) to resolve schemas, as well as to ensure (before and after normalization) that the JSON document is valid.
+The normalized version will now be structured according to the JSON schema (in this simple case, properties will be reordered as found in the schema and additional properties will be ordered by name). Internally, the `SchemaNormalizer` uses [`justinrainbow/json-schema`](https://github.com/jsonrainbow/json-schema) to resolve schemas, as well as to ensure (before and after normalization) that the JSON document is valid.
 
 If you have properties that you do not want to be reordered, you can use a `Pointer\Specification` to specify which properties should not be reordered.
 
