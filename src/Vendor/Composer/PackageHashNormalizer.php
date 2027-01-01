@@ -129,7 +129,11 @@ final class PackageHashNormalizer implements Normalizer
     private static function mergeDuplicateExtensions(array $packages): array
     {
         foreach ($packages as $name => $value) {
-            if (!isset($name[4]) || \strtolower(\substr($name, 0, 4)) !== 'ext-') {
+            if (!isset($name[4])) {
+                continue;
+            }
+
+            if (\strtolower(\substr($name, 0, 4)) !== 'ext-') {
                 continue;
             }
 
