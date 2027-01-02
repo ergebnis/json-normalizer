@@ -395,8 +395,11 @@ final class VersionConstraintNormalizer implements Normalizer
     /**
      * @param non-empty-string $find
      */
-    private static function applyRegularExpressionReplacementToVersionsInTurn(string $versionConstraint, string $find, string $replace): string
-    {
+    private static function applyRegularExpressionReplacementToVersionsInTurn(
+        string $versionConstraint,
+        string $find,
+        string $replace
+    ): string {
         $split = \explode(
             ' ',
             $versionConstraint,

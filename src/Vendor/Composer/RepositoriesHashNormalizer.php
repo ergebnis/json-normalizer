@@ -45,7 +45,10 @@ final class RepositoriesHashNormalizer implements Normalizer
             return $json;
         }
 
-        if (!\is_array($decoded->repositories) && !\is_object($decoded->repositories)) {
+        if (
+            !\is_array($decoded->repositories)
+            && !\is_object($decoded->repositories)
+        ) {
             return $json;
         }
 
@@ -60,7 +63,10 @@ final class RepositoriesHashNormalizer implements Normalizer
             /**
              * @see https://getcomposer.org/doc/05-repositories.md#disabling-packagist-org
              */
-            if (!\is_array($repository) && !\is_object($repository)) {
+            if (
+                !\is_array($repository)
+                && !\is_object($repository)
+            ) {
                 continue;
             }
 

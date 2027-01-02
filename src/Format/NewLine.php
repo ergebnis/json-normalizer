@@ -30,7 +30,11 @@ final class NewLine
      */
     public static function fromString(string $value): self
     {
-        if ("\n" !== $value && "\r" !== $value && "\r\n" !== $value) {
+        if (
+            "\n" !== $value
+            && "\r" !== $value
+            && "\r\n" !== $value
+        ) {
             throw Exception\InvalidNewLineString::fromString($value);
         }
 
