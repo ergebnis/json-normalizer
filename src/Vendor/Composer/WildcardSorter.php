@@ -38,7 +38,10 @@ final class WildcardSorter
             return;
         }
 
-        if (!\is_array($config[$property]) && !\is_object($config[$property])) {
+        if (
+            !\is_array($config[$property])
+            && !\is_object($config[$property])
+        ) {
             return;
         }
 
